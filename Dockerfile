@@ -7,7 +7,7 @@ RUN CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags="-s -w" -o /out/te
 
 FROM alpine:3.20
 RUN apk add --no-cache ca-certificates
-COPY --from=build /out/teltonika /usr/local/bin/teltonika
-USER 10001:10001
+COPY --from=build /out/teltonika /app
+USER 65534:65534
 EXPOSE 9001 9002
-ENTRYPOINT ["/usr/local/bin/teltonika"]
+ENTRYPOINT ["/app"]

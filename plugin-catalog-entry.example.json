@@ -5,7 +5,7 @@
   "description": "Teltonika TCP Codec8/8E read-only connector",
   "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
   "image_platform": "linux/arm64",
-  "entrypoint": "/usr/local/bin/teltonika",
+  "entrypoint": "/app",
   "args": [],
   "env": [
     "CONNECTOR_SERVICE_IDENTIFIER=teltonika",
