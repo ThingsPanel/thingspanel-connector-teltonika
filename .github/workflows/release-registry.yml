@@ -45,7 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           docker buildx build --network none --provenance=false --sbom=false --platform linux/amd64 --load -t teltonika-candidate:local /tmp/ftp-release/amd64
-          docker run --rm -d --name ftp-health --read-only --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1::9001 -e CONNECTOR_SERVICE_IDENTIFIER=teltonika -e CONNECTOR_INSTANCE_ID=ftp-ci -e THINGSPANEL_BACKEND_URL=http://127.0.0.1:9 -e TP_MQTT_BROKER=tcp://127.0.0.1:9 teltonika-candidate:local
+          docker run --rm -d --name ftp-health --read-only --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1::9001 -e CONNECTOR_SERVICE_IDENTIFIER=teltonika -e CONNECTOR_INSTANCE_ID=ftp-ci -e THINGSPANEL_BACKEND_URL=http://127.0.0.1:9 -e TP_MQTT_BROKER=tcp://127.0.0.1:9 -e TP_PLUGIN_RUNTIME_TOKEN=isolated-ci-placeholder -e 'TRACKER_ALLOWLIST_JSON={"123456789012345":"synthetic-ci-device"}' -e TCP_LISTEN_ADDR=127.0.0.1:9002 teltonika-candidate:local
           trap 'docker rm -f ftp-health >/dev/null 2>&1 || true' EXIT
           port=$(docker port ftp-health 9001/tcp | sed 's/^127\.0\.0\.1://')
           for n in $(seq 1 30); do curl -fsS --max-time 1 "http://127.0.0.1:$port/health" > /tmp/ftp-health.json && break; sleep 1; done
