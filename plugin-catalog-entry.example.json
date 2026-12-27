@@ -1,0 +1,37 @@
+{
+  "id": "teltonika",
+  "version": "0.1.0",
+  "kind": "service",
+  "description": "Teltonika TCP Codec8/8E read-only connector",
+  "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "image_platform": "linux/arm64",
+  "entrypoint": "/usr/local/bin/teltonika",
+  "args": [],
+  "env": [
+    "CONNECTOR_SERVICE_IDENTIFIER=teltonika",
+    "CONNECTOR_INSTANCE_ID=teltonika-1",
+    "THINGSPANEL_BACKEND_URL=http://backend:9999",
+    "TP_MQTT_BROKER=tcp://mosquitto:1883"
+  ],
+  "health": {
+    "port": 9001,
+    "path": "/health"
+  },
+  "platform": {
+    "binding": "none",
+    "service_identifier": "teltonika",
+    "http_port": 9001,
+    "service_plugin": {
+      "name": "teltonika",
+      "service_type": 1,
+      "description": "Teltonika TCP Codec8/8E read-only connector",
+      "config": {
+        "sub_topic_prefix": "plugin/teltonika/",
+        "http_address": "{alias}:{http_port}"
+      }
+    }
+  },
+  "identity": {
+    "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
+  }
+}
